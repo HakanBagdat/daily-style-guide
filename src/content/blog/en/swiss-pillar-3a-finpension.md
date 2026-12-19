@@ -29,7 +29,6 @@ Rather than letting it sit in a conventional account, I chose Finpension for its
 
 ### The Kickoff Bonus
 
-### The Kickoff Bonus
-
 If you decide to get started, you can kick-start your account with a **CHF 25 fee credit**. During registration on Finpension, simply enter the referral code **`URUSJB`** (you can also find the signup link in Curated Picks below). Once you deposit or transfer at least CHF 1,000 within 12 months, the credit is applied automatically.
+
 *Disclaimer: This information reflects current Swiss tax regulations and is for informational purposes only; it does not constitute financial or tax advice. Tax savings vary by individual situation.*
