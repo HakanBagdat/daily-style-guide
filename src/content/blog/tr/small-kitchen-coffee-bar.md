@@ -9,11 +9,11 @@ picks:
   - type: "affiliate"
     name: "Kompakt Espresso ve Öğütücü Seçkisi"
     note: "Dar tezgâhlar için yer kazandıran popüler seçenekler"
-    url: "https://www.amazon.com.tr/BURAYA_TR_LINKI"
+    url: "https://www.amazon.com/s?k=compact+espresso+machine&tag=styledlivingp-20"
   - type: "affiliate"
     name: "Ahşap Servis Tepsisi"
     note: "Fincan ve kavanozları tek alanda toplamak için"
-    url: "https://www.trendyol.com/BURAYA_TR_LINKI"
+    url: "https://www.amazon.com/s?k=compact+espresso+machine&tag=styledlivingp-20"
 ---
 Küçük bir mutfakta kahve köşesi kurmanın sırrı fazla ekipman değil, **dikey alan** ve **sıcak dokular** kullanmaktır. Doğru yerleşimle en dar tezgah bile keyifli bir ritüel alanına dönüşebilir.
 
