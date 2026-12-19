@@ -5,6 +5,15 @@ category: "daily"
 lang: "de"
 pubDate: "2026-12-19"
 coverImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+picks:
+  - type: "amazon_search"
+    name: "Kompakte Espresso- & Mühlen-Auswahl"
+    note: "Platzsparende Favoriten für schmale Arbeitsflächen"
+    url: "https://www.amazon.de/s?k=espressomaschine+muehle"
+  - type: "brand_direct"
+    name: "Kompaktes Holztablett"
+    note: "Für mehr Ruhe und Ordnung auf der Arbeitsfläche"
+    url: "https://www.amazon.de/s?k=holztablett+kueche"
 ---
 
 Für eine einladende Kaffee-Ecke in der kleinen Küche zählen vor allem **klare Zonen**, **Höhe statt Breite** und **warme Materialien**. Mit ein paar durchdachten Handgriffen wird selbst eine schmale Arbeitsfläche zum Lieblingsplatz.
