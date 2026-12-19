@@ -4,7 +4,7 @@ description: "Budgetfreundliche, platzsparende und ästhetische Ideen für kompa
 category: "daily"
 lang: "de"
 pubDate: "2026-12-19"
-coverImage: "/images/coffee-bar.jpg"
+coverImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
 ---
 
 Für eine einladende Kaffee-Ecke in der kleinen Küche zählen vor allem **klare Zonen**, **Höhe statt Breite** und **warme Materialien**. Mit ein paar durchdachten Handgriffen wird selbst eine schmale Arbeitsfläche zum Lieblingsplatz.
