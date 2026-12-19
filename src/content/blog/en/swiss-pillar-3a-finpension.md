@@ -24,12 +24,14 @@ Rather than letting it sit in a conventional account, I chose Finpension for its
 
 ### Why Choose Finpension?
 
-* **Low Fees:** At roughly 0.39% per year, it is one of the most cost-effective options in Switzerland.
-* **High Equity Exposure:** You can tailor your strategy to 99% or 100% equities for maximum compounding.
-* **Digital Simplicity:** Everything from strategy adjustments to tax certificates is handled seamlessly in the app.
+- **Low Fees:** At roughly 0.39% per year, it is one of the most cost-effective options in Switzerland.
+- **High Equity Exposure:** You can tailor your strategy to 99% or 100% equities for maximum compounding.
+- **Digital Simplicity:** Everything from strategy adjustments to tax certificates is handled seamlessly in the app.
 
 ### The Kickoff Bonus
 
-If you decide to get started, you can kick-start your account with a **CHF 25 fee credit**. During registration on Finpension, simply enter the referral code **`URUSJB`** (you can also find the signup link in Curated Picks below). Once you deposit or transfer at least CHF 1,000 within 12 months, the credit is applied automatically.
+If you decide to get started, you can kick-start your account with a **CHF 25 fee credit**. During registration on Finpension, simply enter the referral code **`URUSJB`** (you can also find the signup link and one-click copy button in **Curated Picks** below). Once you deposit or transfer at least CHF 1,000 within 12 months, the credit is applied automatically.
+
+---
 
 *Disclaimer: This information reflects current Swiss tax regulations and is for informational purposes only; it does not constitute financial or tax advice. Tax savings vary by individual situation.*
