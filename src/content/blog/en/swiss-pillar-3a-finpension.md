@@ -10,6 +10,7 @@ picks:
     name: "Finpension Pillar 3a"
     note: "Low 0.39% fee, up to 100% equities, and CHF 25 fee credit after depositing CHF 1,000 within 12 months"
     url: "https://finpension.ch"
+    code: "URUSJB"
 ---
 
 Living in Switzerland means navigating one of the most effective wealth-building systems in the world. While contributing to a Pillar 3a account is a well-known strategy for lowering taxable income, the true power lies in how that money is deployed.
