@@ -4,7 +4,7 @@ description: "Dar tezgahlar için bütçe dostu, yer kazandıran ve estetik kahv
 category: "daily"
 lang: "tr"
 pubDate: "2026-12-19"
-coverImage: "/images/coffee-bar.jpg"
+coverImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
 ---
 Küçük bir mutfakta kahve köşesi kurmanın sırrı fazla ekipman değil, **dikey alan** ve **sıcak dokular** kullanmaktır. Doğru yerleşimle en dar tezgah bile keyifli bir ritüel alanına dönüşebilir.
 
