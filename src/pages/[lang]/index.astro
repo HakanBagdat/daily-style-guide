@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'tr' } }, { params: { lang: 'en' } }, { params: { lang: 'de' } }];
+}
+
+const { lang } = Astro.params as { lang: 'tr' | 'en' | 'de' };
+
+const copy = {
+  tr: {
+    tagline: 'Günlük Yaşam, Gezi & Akıllı Tasarruf',
+    all: 'Tümü',
+    daily: 'Günlük Yaşam',
+    travel: 'Gezi & Rotalar',
+    savings: 'Tasarruf',
+    empty: 'Bu dilde henüz yazı eklenmedi.',
+  },
+  en: {
+    tagline: 'Everyday Living, Travel & Smart Savings',
+    all: 'All',
+    daily: 'Daily Life',
+    travel: 'Travel & Routes',
+    savings: 'Savings',
+    empty: 'No articles published in this language yet.',
+  },
+  de: {
+    tagline: 'Alltag, Reisen & Clever Sparen',
+    all: 'Alle',
+    daily: 'Alltag',
+    travel: 'Reisen & Routen',
+    savings: 'Sparen',
+    empty: 'In dieser Sprache gibt es noch keine Artikel.',
+  },
+}[lang];
+
+const posts = (await getCollection('blog', (p) => p.data.lang === lang)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout title="Daily Style Guide" description={copy.tagline} lang={lang}>
+  <section class="mb-12 text-center max-w-2xl mx-auto">
+    <h1 class="font-serif text-4xl md:text-5xl tracking-tight mb-3">Daily Style Guide</h1>
+    <p class="text-sm uppercase tracking-[0.2em] text-[#4a5d4e]">{copy.tagline}</p>
+
+    <div class="flex flex-wrap justify-center gap-3 mt-8 text-xs uppercase tracking-widest" id="filters">
+      <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full bg-[#1e1e1e] text-[#faf8f5] transition">{copy.all}</button>
+      <button data-filter="daily" class="filter-btn px-4 py-1.5 rounded-full border border-[#eae4dc] hover:border-[#4a5d4e] transition">{copy.daily}</button>
+      <button data-filter="travel" class="filter-btn px-4 py-1.5 rounded-full border border-[#eae4dc] hover:border-[#4a5d4e] transition">{copy.travel}</button>
+      <button data-filter="savings" class="filter-btn px-4 py-1.5 rounded-full border border-[#eae4dc] hover:border-[#4a5d4e] transition">{copy.savings}</button>
+    </div>
+  </section>
+
+  {posts.length === 0 ? (
+    <p class="text-center text-sm opacity-60 py-16">{copy.empty}</p>
+  ) : (
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="post-grid">
+      {posts.map((post) => (
+        <article
+          data-category={post.data.category}
+          class="post-card group cursor-pointer transition-all duration-500"
+        >
+          <a href={`/${lang}/blog/${post.slug.split('/').pop()}`} class="block">
+            <div class="aspect-[2/3] overflow-hidden rounded-sm bg-[#eae4dc] mb-4">
+              <img
+                src={post.data.coverImage}
+                alt={post.data.title}
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-[#4a5d4e] mb-1">
+              {copy[post.data.category]}
+            </p>
+            <h2 class="font-serif text-xl leading-snug mb-2 group-hover:text-[#4a5d4e] transition-colors">
+              {post.data.title}
+            </h2>
+            <p class="text-sm text-[#1e1e1e]/70 line-clamp-2">{post.data.description}</p>
+          </a>
+        </article>
+      ))}
+    </section>
+  )}
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.post-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          b.classList.remove('bg-[#1e1e1e]', 'text-[#faf8f5]');
+          b.classList.add('border', 'border-[#eae4dc]');
+        });
+        btn.classList.add('bg-[#1e1e1e]', 'text-[#faf8f5]');
+        btn.classList.remove('border', 'border-[#eae4dc]');
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const show = filter === 'all' || cat === filter;
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
