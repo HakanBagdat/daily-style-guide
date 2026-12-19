@@ -1,10 +1,10 @@
 ---
 title: "So richtest du eine gemütliche Kaffee-Ecke in einer kleinen Küche ein"
 description: "Budgetfreundliche, platzsparende und ästhetische Ideen für kompakte Arbeitsflächen."
-category: "Daily Life"
+category: "daily"
 lang: "de"
 pubDate: "2026-12-19"
-heroImage: "/images/coffee-bar.jpg"
+coverImage: "/images/coffee-bar.jpg"
 ---
 
 Für eine einladende Kaffee-Ecke in der kleinen Küche zählen vor allem **klare Zonen**, **Höhe statt Breite** und **warme Materialien**. Mit ein paar durchdachten Handgriffen wird selbst eine schmale Arbeitsfläche zum Lieblingsplatz.
