@@ -9,7 +9,7 @@ pinterestKeyword: "small kitchen coffee bar ideas"
 picks:
   - name: "Compact Espresso & Grinder Edit"
     note: "Popular space-saving options for tight counters"
-    url: "https://www.amazon.com/s?k=compact+espresso+machine&tag=yourtag-20"
+    url: "https://www.amazon.com/s?k=compact+espresso+machine&tag=styledlivingp-20"
     type: "amazon_search"
 ---
 
