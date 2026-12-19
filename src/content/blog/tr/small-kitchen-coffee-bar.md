@@ -1,12 +1,11 @@
 ---
 title: "Küçük Mutfakta Sıcak Bir Kahve Köşesi Nasıl Kurulur?"
 description: "Dar tezgahlar için bütçe dostu, yer kazandıran ve estetik kahve istasyonu fikirleri."
-category: "Daily Life"
+category: "daily"
 lang: "tr"
 pubDate: "2026-12-19"
-heroImage: "/images/coffee-bar.jpg"
+coverImage: "/images/coffee-bar.jpg"
 ---
-
 Küçük bir mutfakta kahve köşesi kurmanın sırrı fazla ekipman değil, **dikey alan** ve **sıcak dokular** kullanmaktır. Doğru yerleşimle en dar tezgah bile keyifli bir ritüel alanına dönüşebilir.
 
 ### 1. Tepsi ile Sınırla
