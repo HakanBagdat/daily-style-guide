@@ -1,0 +1,26 @@
+import { defineCollection, z } from 'astro:content';
+
+const blog = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    category: z.enum(['daily', 'travel', 'savings']),
+    lang: z.enum(['tr', 'en', 'de']),
+    coverImage: z.string(),
+    pinterestKeyword: z.string().optional(),
+    picks: z
+      .array(
+        z.object({
+          name: z.string(),
+          note: z.string(),
+          url: z.string().url(),
+          type: z.enum(['amazon_search', 'brand_direct']),
+        })
+      )
+      .optional(),
+  }),
+});
+
+export const collections = { blog };
