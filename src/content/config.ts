@@ -17,6 +17,7 @@ const blog = defineCollection({
           note: z.string(),
           url: z.string().url(),
           type: z.enum(['amazon_search', 'brand_direct']),
+          code: z.string().optional(),
         })
       )
       .optional(),
