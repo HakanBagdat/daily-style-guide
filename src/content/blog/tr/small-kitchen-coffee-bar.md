@@ -5,6 +5,13 @@ category: "daily"
 lang: "tr"
 pubDate: "2026-12-19"
 coverImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+picks:
+  - name: "Kompakt Espresso ve Öğütücü Seçkisi"
+    note: "Dar tezgâhlar için yer kazandıran popüler seçenekler"
+    url: "https://www.amazon.com.tr/BURAYA_TR_LINKI"
+  - name: "Ahşap Servis Tepsisi"
+    note: "Fincan ve kavanozları tek alanda toplamak için"
+    url: "https://www.trendyol.com/BURAYA_TR_LINKI"
 ---
 Küçük bir mutfakta kahve köşesi kurmanın sırrı fazla ekipman değil, **dikey alan** ve **sıcak dokular** kullanmaktır. Doğru yerleşimle en dar tezgah bile keyifli bir ritüel alanına dönüşebilir.
 
