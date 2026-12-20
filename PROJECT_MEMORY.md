@@ -39,3 +39,7 @@
   - 2026 pricing & comparison table (mid-market rate, route/funding variance, bank transfer vs card/SWIFT, CHF/Switzerland large-transfer note)
   - No invented savings percentages or unverified promo codes; live rates/fees disclaimer included
   - Build passes (`npm run build`, 11 pages)
+- Homepage & navigation updated with localized Wise Guide links
+  - `BaseLayout.astro`: Wise Guide link added to header nav (`/${lang}/wise`) and footer, localized labels (EN: Wise Guide, TR: Wise Rehberi, DE: Wise Ratgeber)
+  - `src/pages/[lang]/index.astro`: Featured Wise Guide card section added on homepage with Wise colors scoped to card only (#9FE870 accent, #163300 dark text/icon, #F2F5F7 surface), affiliate disclosure included, CTA uses https://wise.com/invite/ilpc/hakanb115
+  - Build passes (`npm run build`, 11 pages)
