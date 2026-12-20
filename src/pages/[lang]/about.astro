@@ -47,15 +47,20 @@ const c = lang === 'tr' ? tr : lang === 'de' ? de : en;
 
 ---
 <BaseLayout title={c.title} description={c.description} lang={lang}>
-  <article class="max-w-2xl mx-auto space-y-8 text-sm leading-relaxed text-[#1e1e1e]/85">
-    <img
-      src="/images/hakan-about.jpg"
-      alt={c.heading}
-      class="w-full h-auto max-w-md mx-auto mb-6 rounded opacity-90"
-      loading="lazy"
-    />
-    <h1 class="font-serif text-4xl text-[#1e1e1e]">{c.heading}</h1>
-    <p>{c.intro}</p>
+  <article class="max-w-2xl mx-auto text-sm leading-relaxed text-[#1e1e1e]/85">
+    <!-- Hero block: photo + title + intro -->
+    <div class="flex flex-col md:flex-row items-start md:items-center gap-6 mb-8">
+      <img
+        src="/images/hakan-about.jpg"
+        alt={c.heading}
+        class="w-36 h-36 rounded-full border border-[#eae4dc]/50 object-cover object-top flex-shrink-0"
+        loading="lazy"
+      />
+      <div>
+        <h1 class="font-serif text-4xl text-[#1e1e1e] mb-2">{c.heading}</h1>
+        <p class="text-[#1e1e1e]/90 leading-relaxed">{c.intro}</p>
+      </div>
+    </div>
     <p>{c.body1}</p>
     <p>{c.body2}</p>
     <p>{c.body3}</p>
