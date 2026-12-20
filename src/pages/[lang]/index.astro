@@ -57,7 +57,7 @@ const wiseCopy = {
 }[lang];
 
 const WISE_REFERRAL_URL = 'https://wise.com/invite/ilpc/hakanb115';
-const wiseCoverImage = 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80';
+const wiseCoverImage = '/images/wise-guide.jpg';
 
 const posts = (await getCollection('blog', (p) => p.data.lang === lang)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()

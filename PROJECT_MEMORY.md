@@ -46,3 +46,4 @@
   - `src/pages/[lang]/index.astro`: Featured Wise Guide card section added on homepage with Wise colors scoped to card only (#9FE870 accent, #163300 dark text/icon, #F2F5F7 surface), affiliate disclosure included, CTA uses https://wise.com/invite/ilpc/hakanb115
   - Build passes (`npm run build`, 11 pages)
 - Added region-dependent referral sign-up benefit note to Wise guide hero + bottom CTA (EN/TR/DE); no cash-bonus claims, no fixed amounts; tells users to check live offer on Wise's sign-up screen; build passes (11 pages)
+- Homepage Wise card cover image and Wise guide hero image changed to /images/wise-guide.jpg; build passes (11 pages)
