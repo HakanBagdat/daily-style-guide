@@ -10,10 +10,10 @@ interface Props {
 
 const { title, description = 'Daily Style Guide', lang = 'en' } = Astro.props;
 
-const wiseNavLabels = {
-  en: 'Wise Guide',
-  tr: 'Wise Rehberi',
-  de: 'Wise Ratgeber',
+const aboutNavLabels = {
+  en: 'About',
+  tr: 'Hakkımda',
+  de: 'Über mich',
 };
 ---
 <!doctype html>
@@ -84,6 +84,7 @@ const wiseNavLabels = {
         <a href="/tr" class={lang === 'tr' ? 'font-semibold text-[#4a5d4e]' : 'opacity-60 hover:opacity-100'}>TR</a>
         <a href="/en" class={lang === 'en' ? 'font-semibold text-[#4a5d4e]' : 'opacity-60 hover:opacity-100'}>EN</a>
         <a href="/de" class={lang === 'de' ? 'font-semibold text-[#4a5d4e]' : 'opacity-60 hover:opacity-100'}>DE</a>
+        <a href={`/${lang}/about`} class="text-xs uppercase tracking-widest opacity-60 hover:opacity-100">{aboutNavLabels[lang]}</a>
       </nav>
     </header>
 
@@ -94,7 +95,7 @@ const wiseNavLabels = {
     <footer class="border-t border-[#eae4dc] px-6 py-8 max-w-6xl mx-auto flex flex-wrap justify-between gap-4 text-xs text-[#1e1e1e]/60">
       <span>© 2026 Daily Style Guide</span>
       <a href="/privacy" class="underline hover:text-[#4a5d4e]">Privacy Policy & Affiliate Disclosure</a>
-      <a href={`/${lang}/wise`} class="underline hover:text-[#4a5d4e]">{wiseNavLabels[lang]}</a>
+      <a href={`/${lang}/about`} class="underline hover:text-[#4a5d4e]">{aboutNavLabels[lang]}</a>
     </footer>
   </body>
 </html>

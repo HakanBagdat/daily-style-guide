@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'tr' } }, { params: { lang: 'en' } }, { params: { lang: 'de' } }];
+}
+
+const { lang } = Astro.params as { lang: 'tr' | 'en' | 'de' };
+
+const tr = {
+  title: 'Hakkımda — Daily Style Guide',
+  description: 'Hakan’ın hikâyesi: İsviçre’de yaşam, seyahat ve akıllı tasarruf.',
+  heading: 'Hakkımda',
+  intro: 'Merhaba, ben Hakan. 38 yaşındayım, evliyim, iki mükemmel çocuk babasıyım ve ailemle birlikte İsviçre’de yaşıyorum.',
+  body1: '5 yıl boyunca İsviçre’nin önde gelen telekomünikasyon şirketlerinden Swisscom’da çalıştıktan sonra, sektördeki dönüşüm ve yeniden yapılanma süreciyle birlikte yeni bir kariyer dönemine adım attım. Birçok insan için durup endişelenmeye neden olabilecek bu dönemi ben; hem bir yandan yeni kariyer fırsatlarını değerlendirirken kendimi geliştirmeye hem de uzun zamandır aklımda olan projeleri hayata geçirmeye ayırdım. Daily Style Guide, tam da bu yeniden başlama ve üretme enerjisinin bir ürünü olarak ortaya çıktı.',
+  body2: 'Bu blogda kendi gerçek deneyimlerime dayanarak İsviçre’de yaşam ve günlük hayatı kolaylaştıran pratik ipuçları, ailemle ve bireysel olarak bizzat gezdiğim yerlerden seyahat ve rota önerileri ile akıllı tasarruf ve finans rehberleri paylaşmayı amaçlıyorum.',
+  body3: 'Teknoloji ve yapay zekâ iş dünyasını hızla değiştiriyor; bazen bildiğimiz yollar kapanabiliyor. Benim buradaki temel amacım, yaşanan değişimler karşısında umutsuzluğa kapılmadan yeni fikirlere açık kalmak, öğrenmeye ve üretmeye devam etmek ve geleceğe her zaman pozitif bakabilmek.',
+  body4: 'Yolun düşer ve yazdıklarımdan bir tanesi bile hayatına küçük bir kolaylık veya ilham katarsa ne mutlu bana.',
+  date: '20 Aralık 2026',
+  disclosure: 'Siteyi bağımsız olarak çalıştırıyorum. Bazı bağlantılar ortaklık (affiliate) bağlantılarıdır; üzerinden işlem yapmanız durumunda size ekstra bir maliyet olmadan küçük bir komisyon kazanabilirim. Tüm oranlar ve ücretler bilgilendirme amaçlıdır — işlem yapmadan önce canlı fiyatları doğrulayın.',
+};
+const en = {
+  title: 'About — Daily Style Guide',
+  description: "Hakan's story: living in Switzerland, travel, and smart savings.",
+  heading: 'About',
+  intro: "Hi, I’m Hakan. I’m 38 years old, married, a proud father of two wonderful kids, and living in Switzerland with my family.",
+  body1: 'After working for 5 years at Swisscom, one of Switzerland’s leading telecommunications companies, a period of industry transformation and restructuring marked the start of a new chapter in my career. Rather than letting that transition slow me down, I chose to use this time to keep growing while exploring new career opportunities—and to finally bring long-planned projects to life. Daily Style Guide was born out of that exact energy to start fresh and keep creating.',
+  body2: 'Through this blog, I share practical insights based on my own real-life experiences: everyday living ideas, travel guides and routes from places I’ve personally visited (both solo and with my family), and smart ways to save money and make everyday life a little easier.',
+  body3: 'Technology and AI are reshaping the world of work faster than ever, and sometimes familiar paths close. My goal here is simple: stay open to new ideas, keep learning and building, and look toward the future with optimism.',
+  body4: "If even one post you read here brings a small bit of inspiration or makes your day a little easier, then this project has already done its job.",
+  date: 'December 20, 2026',
+  disclosure: 'I run the site independently. Some links are affiliate links; if you use them I may earn a small commission at no extra cost to you. All figures are for information only — verify live pricing before you act.',
+};
+const de = {
+  title: 'Über mich — Daily Style Guide',
+  description: 'Hakans Geschichte: Leben in der Schweiz, Reisen und cleveres Sparen.',
+  heading: 'Über mich',
+  intro: 'Hallo, ich bin Hakan. Ich bin 38 Jahre alt, verheiratet, stolzer Vater von zwei wunderbaren Kindern und lebe mit meiner Familie in der Schweiz.',
+  body1: 'Nach 5 Jahren bei Swisscom, einem der führenden Telekommunikationsunternehmen der Schweiz, begann für mich im Zuge des Branchenwandels und einer Umstrukturierung ein neuer beruflicher Abschnitt. Statt diese Zeit mit Sorgen zu verbringen, habe ich sie bewusst genutzt: einerseits, um mich weiterzuentwickeln und neue berufliche Chancen auszuloten, und andererseits, um lang geplante Projekte endlich in die Tat umzusetzen. Daily Style Guide ist genau aus dieser Energie des Neuanfangs und des Gestaltens entstanden.',
+  body2: 'Auf diesem Blog teile ich praxisnahe Erfahrungen aus meinem eigenen Alltag: hilfreiche Tipps für das Leben in der Schweiz, Reise- und Routenempfehlungen von Orten, die ich selbst (allein oder mit meiner Familie) besucht habe, sowie durchdachte Ratgeber rund um Finanzen und cleveres Sparen.',
+  body3: 'Technologie und künstliche Intelligenz verändern die Arbeitswelt rasant – manchmal schließen sich dabei gewohnte Wege. Mein Ziel ist es, dennoch offen für Neues zu bleiben, weiter zu lernen, Dinge zu erschaffen und positiv in die Zukunft zu blicken.',
+  body4: 'Wenn auch nur einer meiner Beiträge deinen Alltag ein Stück einfacher macht oder dich inspiriert, freue ich mich sehr darüber.',
+  date: '20. Dezember 2026',
+  disclosure: 'Ich betreibe die Seite unabhängig. Einige Links sind Affiliate-Links; wenn Sie sie nutzen, erhalte ich möglicherweise eine kleine Provision ohne zusätzliche Kosten für Sie. Alle Zahlen dienen nur Informationen — verifizieren Sie aktuelle Preise bevor Sie handeln.',
+};
+const c = lang === 'tr' ? tr : lang === 'de' ? de : en;
+
+---
+<BaseLayout title={c.title} description={c.description} lang={lang}>
+  <article class="max-w-2xl mx-auto space-y-8 text-sm leading-relaxed text-[#1e1e1e]/85">
+    <img
+      src="/images/hakan-about.jpg"
+      alt={c.heading}
+      class="w-full h-auto max-w-md mx-auto mb-6 rounded opacity-90"
+      loading="lazy"
+    />
+    <h1 class="font-serif text-4xl text-[#1e1e1e]">{c.heading}</h1>
+    <p>{c.intro}</p>
+    <p>{c.body1}</p>
+    <p>{c.body2}</p>
+    <p>{c.body3}</p>
+    <p>{c.body4}</p>
+    <p class="pt-6 border-t border-[#eae4dc] text-[11px] uppercase tracking-widest text-[#1e1e1e]/50">
+      {c.date}
+    </p>
+    <p class="pt-4 border-t border-[#eae4dc] text-xs text-[#1e1e1e]/60 leading-relaxed">
+      <strong>{lang === 'tr' ? 'Not:' : lang === 'de' ? 'Hinweis:' : 'Note:'}</strong> {c.disclosure}
+    </p>
+  </article>
+</BaseLayout>

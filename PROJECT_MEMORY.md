@@ -30,6 +30,7 @@
    - Idea / Pinterest trends radar
    - Pinterest pin / board automation
    - Non-Pinterest syndication
+4. About page — DONE (`src/pages/[lang]/about.astro`, generates `/en/about`, `/tr/about`, `/de/about`, footer-linked via `BaseLayout.astro`)
 
 ## Completed work
 - Wise transfer guide added for all three i18n locales (`/en/wise`, `/tr/wise`, `/de/wise`)
@@ -40,7 +41,7 @@
   - No invented savings percentages or unverified promo codes; live rates/fees disclaimer included
   - Build passes (`npm run build`, 11 pages)
 - Homepage & navigation updated with localized Wise Guide links
-- Header nav: Wise Guide link removed from top menu (only TR/EN/DE language switcher remains); footer Wise link retained
+- Header nav: Wise Guide link removed from top menu (only TR/EN/DE language switcher remains); footer Wise link removed; footer retains Privacy Policy + About only
 - Homepage: standalone horizontal Wise box removed; Wise moved into post grid as savings-category cover card with /<lang>/wise link, short summary, region-dependent referral benefit (no cash bonus), affiliate disclosure and /invite CTA; Wise colors (#9FE870, #163300, #F2F5F7) scoped to Wise card only; build passes (11 pages)
   - `BaseLayout.astro`: Wise Guide link added to header nav (`/${lang}/wise`) and footer, localized labels (EN: Wise Guide, TR: Wise Rehberi, DE: Wise Ratgeber)
   - `src/pages/[lang]/index.astro`: Featured Wise Guide card section added on homepage with Wise colors scoped to card only (#9FE870 accent, #163300 dark text/icon, #F2F5F7 surface), affiliate disclosure included, CTA uses https://wise.com/invite/ilpc/hakanb115
