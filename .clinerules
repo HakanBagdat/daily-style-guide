@@ -1,6 +1,8 @@
 # Cline Rules — Daily Style Guide
 
 1. Always read `PROJECT_MEMORY.md` at the start of every task.
-2. Append a brief summary of completed edits and architectural decisions to `PROJECT_MEMORY.md` before finishing.
-3. Preserve Astro/Tailwind typography, i18n routes, and existing Curated Picks card styling.
-4. Do not fabricate rates, fees, or referral codes; run `npm run build` before reporting completion.
+2. Token efficiency: read ONLY the exact files named in the task — never scan the whole repo, and never read `dist/`, `.astro/`, `node_modules/`, or lockfiles.
+3. Keep reports to changed paths + pass/fail only.
+4. Preserve Astro/Tailwind typography, i18n routes, and existing Curated Picks card styling.
+5. Do not fabricate rates, fees, or referral codes; run `npm run build` before reporting completion.
+6. Append a brief summary of completed edits and architectural decisions to `PROJECT_MEMORY.md` before finishing.

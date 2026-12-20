@@ -49,6 +49,7 @@ const copy = {
     },
     ctaHeading: 'Ready to send?',
     ctaText: 'Open a Wise account and start sending at the mid-market rate.',
+    referralBenefit: 'Welcome benefit: signing up through the referral link above unlocks a region-dependent offer — typically a fee-free first transfer (Wise fees only) or a free Wise card. We do not promise a direct cash bonus; check the live offer on Wise’s sign-up screen.',
     disclosureAboveCta: 'Reminder: this is an affiliate referral link. We may earn a commission if you sign up through it, at no extra cost to you. Verify all rates and fees in Wise’s calculator before sending money.',
     ctaButton: 'Open Wise Account',
     footerNote: 'Rates and fees change over time. Informational only — not financial advice. Confirm current pricing in Wise’s official calculator before initiating a transfer.',
@@ -92,6 +93,7 @@ const copy = {
     },
     ctaHeading: 'Göndermeye hazır mısınız?',
     ctaText: 'Bir Wise hesabı açın ve orta-piyasa kurunda para göndermeye başlayın.',
+    referralBenefit: 'Hoşgeldin avantajı: yukarıdaki referans bağlantısıyla kayıt olmak bölgenize bağlı bir teklif açar — genellikle Wise ücretleri hariç ücretsiz ilk transfer ya da ücretsiz Wise kartı. Doğrudan nakit bonusu vaat edilmiyor; canlı teklifi Wise’ın kayıt ekranında kontrol edin.',
     disclosureAboveCta: 'Hatırlatma: bu bir ortaklık referans bağlantısıdır. Üzerinden kayıt olursanız size ekstra maliyet olmadan biz bir komisyon kazanabiliriz. Para göndermeden önce tüm kurları ve ücretleri Wise hesaplayıcıda doğrulayın.',
     ctaButton: 'Wise Hesabı Aç',
     footerNote: 'Kurlar ve ücretler zamanla değişir. Bu rehber yalnızca bilgilendirme amaçlıdır. Bir transfer başlatmadan önce Wise’in resmi hesaplayıcısında güncel fiyatlandırmayı onaylayın.',
@@ -135,6 +137,7 @@ const copy = {
     },
     ctaHeading: 'Bereit zum Senden?',
     ctaText: 'Eröffnen Sie ein Wise-Konto und beginnen Sie, zum Devisenmittelkurs zu senden.',
+    referralBenefit: 'Willkommensvorteil: Die Anmeldung über den obigen Empfehlungslink schaltet je nach Region ein Angebot frei — typischerweise eine gebührenfreie erste Überweisung (nur Wise-Gebühren) oder eine kostenlose Wise-Karte. Kein direkter Geldbonus versprochen; prüfen Sie das aktuelle Angebot auf Wise’s Anmeldebildschirm.',
     disclosureAboveCta: 'Hinweis: Dies ist ein Affiliate-Empfehlungslink. Wir erhalten möglicherweise eine Provision, wenn Sie sich darüber anmelden, ohne dass Ihnen zusätzliche Kosten entstehen. Verifizieren Sie alle Kurse und Gebühren in Wise’s Rechner, bevor Sie Geld senden.',
     ctaButton: 'Wise-Konto eröffnen',
     footerNote: 'Kurse und Gebühren ändern sich im Laufe der Zeit. Dieser Leitfaden dient nur Informationszwecken und stellt keine Finanzberatung dar. Bestätigen Sie stets die aktuelle Preisgestaltung in Wise’s offizielle Rechner, bevor Sie eine Überweisung auslösen.',
@@ -153,6 +156,8 @@ const copy = {
     <div class="wise-disclosure mb-8 p-4 rounded border border-[#9FE870]/30 bg-[#163300]/40 text-sm text-[#F2F5F7]/90 leading-relaxed">
       <p><strong>{copy.disclosureHeading}:</strong> {copy.disclosureText}</p>
     </div>
+
+    <p class="text-xs md:text-sm text-[#9FE870]/80 mb-6 italic leading-relaxed max-w-2xl mx-auto">{copy.referralBenefit}</p>
 
     <a href={WISE_REFERRAL_URL} target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 rounded bg-[#9FE870] text-[#163300] font-semibold text-sm uppercase tracking-widest hover:bg-[#8ad64b] transition-colors">
       {copy.ctaButton}
@@ -230,6 +235,8 @@ const copy = {
     <div class="wise-disclosure mb-8 p-4 rounded border border-[#9FE870]/30 bg-[#163300]/40 text-sm text-[#F2F5F7]/90 leading-relaxed max-w-2xl mx-auto">
       <p><strong>{copy.disclosureHeading}:</strong> {copy.disclosureAboveCta}</p>
     </div>
+
+    <p class="text-xs md:text-sm text-[#9FE870]/80 mb-6 italic leading-relaxed max-w-2xl mx-auto">{copy.referralBenefit}</p>
 
     <a href={WISE_REFERRAL_URL} target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 rounded bg-[#9FE870] text-[#163300] font-semibold text-sm uppercase tracking-widest hover:bg-[#8ad64b] transition-colors">
       {copy.ctaButton}
