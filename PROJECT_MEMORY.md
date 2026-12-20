@@ -24,9 +24,18 @@
 - Never commit `.env` or secrets
 
 ## Next steps
-1. Commit memory files (`PROJECT_MEMORY.md`, `.clinerules`)
-2. Add Wise transfer guide
+1. Commit memory files (`PROJECT_MEMORY.md`, `.clinerules`) — DONE (commit `4e8367f`)
+2. Add Wise transfer guide — DONE (`src/pages/[lang]/wise.astro`, generates `/en/wise`, `/tr/wise`, `/de/wise`)
 3. Design `affiliate-ops-hub`:
    - Idea / Pinterest trends radar
    - Pinterest pin / board automation
    - Non-Pinterest syndication
+
+## Completed work
+- Wise transfer guide added for all three i18n locales (`/en/wise`, `/tr/wise`, `/de/wise`)
+  - Wise-themed colors (#9FE870 accent, #163300 dark, #F2F5F7 surface) scoped to Wise guide pages only
+  - Affiliate disclosure near top and above every CTA
+  - Referral URL: https://wise.com/invite/ilpc/hakanb115 on all Wise CTAs
+  - 2026 pricing & comparison table (mid-market rate, route/funding variance, bank transfer vs card/SWIFT, CHF/Switzerland large-transfer note)
+  - No invented savings percentages or unverified promo codes; live rates/fees disclaimer included
+  - Build passes (`npm run build`, 11 pages)

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'tr' } }, { params: { lang: 'en' } }, { params: { lang: 'de' } }];
+}
+
+const { lang } = Astro.params as { lang: 'tr' | 'en' | 'de' };
+
+const WISE_REFERRAL_URL = 'https://wise.com/invite/ilpc/hakanb115';
+
+const copy = {
+  en: {
+    title: 'Wise Transfer Guide 2026 — Low-Cost International Money Transfers',
+    description: 'How Wise works, 2026 pricing & comparison, and how to send money abroad at the mid-market rate.',
+    heroHeadline: 'Send money abroad at the mid-market rate',
+    heroSub: 'A practical guide to Wise fees, funding methods, and cross-border transfers in 2026.',
+    disclosureHeading: 'Affiliate Disclosure — Wise',
+    disclosureText: 'This page contains an affiliate referral link to Wise. If you sign up using the link below, we may earn a referral commission at no extra cost to you. All figures are for informational purposes only; live rates and fees must be verified in Wise’s calculator before you send money.',
+    howItWorks: 'How Wise Works',
+    howItWorksText: 'Wise converts your money at the real mid-market exchange rate with no markup. Wise receives funds in one country and pays out from a local account in another, keeping fees lower than traditional international bank wires.',
+    pricingHeading: '2026 Pricing & Comparison Summary',
+    pricingNote: 'Wise does not add a markup to the exchange rate. Fees depend on the route, amount, and funding method. Bank transfers are typically cheapest; card and SWIFT usually cost more. Figures are illustrative — verify live rates in Wise’s calculator before sending.',
+    table: {
+      headerRoute: 'Route / Scenario',
+      headerFee: 'Typical Fee Structure',
+      headerSpeed: 'Typical Speed',
+      headerNotes: 'Notes',
+      row1Route: 'EUR → EUR (SEPA bank transfer)',
+      row1Fee: 'Low flat + small % of amount',
+      row1Speed: 'Same day / next business day',
+      row1Notes: 'Cheapest funding method for Euro-zone transfers.',
+      row2Route: 'GBP → EUR / USD → EUR (bank transfer)',
+      row2Fee: 'Low % of amount; varies by route',
+      row2Speed: '1–3 business days',
+      row2Notes: 'Bank transfer is cheaper than card funding.',
+      row3Route: 'Card-funded transfers (any route)',
+      row3Fee: 'Higher % of amount + card fee',
+      row3Speed: 'Faster delivery, higher cost',
+      row3Notes: 'Convenient but typically more expensive than bank transfer.',
+      row4Route: 'SWIFT-funded transfers (USD, etc.)',
+      row4Fee: '% of amount + possible intermediary/bank fees',
+      row4Speed: '3–5 business days',
+      row4Notes: 'Intermediary banks may deduct their own fees; confirm recipient amount.',
+      row5Route: 'CHF — Switzerland large transfers',
+      row5Fee: 'Low % of amount; CHF routes are cost-effective',
+      row5Speed: '1–2 business days typically',
+      row5Notes: 'Large CHF transfers benefit from Wise’s low-margin model; verify exact fees first.',
+    },
+    ctaHeading: 'Ready to send?',
+    ctaText: 'Open a Wise account and start sending at the mid-market rate.',
+    disclosureAboveCta: 'Reminder: this is an affiliate referral link. We may earn a commission if you sign up through it, at no extra cost to you. Verify all rates and fees in Wise’s calculator before sending money.',
+    ctaButton: 'Open Wise Account',
+    footerNote: 'Rates and fees change over time. Informational only — not financial advice. Confirm current pricing in Wise’s official calculator before initiating a transfer.',
+  },
+  tr: {
+    title: 'Wise Transfer Rehberi 2026 — Düşük Maliyetli Uluslararası Para Transferi',
+    description: 'Wise nasıl çalışır, 2026 fiyatlandırma ve karşılaştırma tablosu, orta-piyasa kurunda para gönderme rehberi.',
+    heroHeadline: 'Orta-piyasa kurunda yurtdışına para gönderin',
+    heroSub: '2026 için Wise ücretleri, finansman yöntemleri ve çapraz sınır transferleri hakkında pratik rehber.',
+    disclosureHeading: 'Ortaklık İfadesi — Wise',
+    disclosureText: 'Bu sayfa Wise için bir ortaklık referans bağlantısı içeriyor. Aşağıdaki bağlantıyı kullanarak kayıt olur size ekstra bir maliyet olmadan biz bir referans komisyonu kazanabiliriz. Tüm rakamlar yalnızca bilgilendirme amaçlıdır; para göndermeden önce canlı kurları ve ücretleri Wise hesaplayıcıda doğrulayın.',
+    howItWorks: 'Wise Nasıl Çalışır',
+    howItWorksText: 'Wise, para değerini gerçek orta-piyasa kurunda işlem karşılığı dönüştürür. Para bir sınırı geçirmek yerine, Wise bir ülkeden fon alıp diğer yerdeki bir yerel hesaptan ödeme yapar; bu da geleneksel uluslararası banka havalesine göre daha düşük ücreti sağlar.',
+    pricingHeading: '2026 Fiyatlandırma ve Karşılaştırma Özeti',
+    pricingNote: 'Wise, kur işlemine marjin eklemez. Ücret, rota, tutar ve finansman yöntemine bağlıdır. Banka havalesi genellikle en ucuz; kart ve SWIFT daha yüksek maliyetlere yol açar. Rakamlar örnekleyici — göndermeden önce Wise hesaplayıcıda canlı kurları doğrulayın.',
+    table: {
+      headerRoute: 'Rota / Senaryo',
+      headerFee: 'Tipik Ücret Yapısı',
+      headerSpeed: 'Tipik Hız',
+      headerNotes: 'Notlar',
+      row1Route: 'EUR → EUR (SEPA banka havalesi)',
+      row1Fee: 'Düşük sabit + tutarın küçük yüzdesi',
+      row1Speed: 'Aynı gün / sonraki iş günü',
+      row1Notes: 'Euro bölgesi transferleri için en ucuz finansman yöntemi.',
+      row2Route: 'GBP → EUR / USD → EUR (banka havalesi)',
+      row2Fee: 'Tutarın düşük yüzdesi; rotaya göre değişir',
+      row2Speed: '1–3 iş günü',
+      row2Notes: 'Banka havalesi kart finansmanından daha ucuz.',
+      row3Route: 'Kartla finansman (her rota)',
+      row3Fee: 'Tutarın daha yüksek yüzdesi + kart ücreti',
+      row3Speed: 'Daha hızlı teslimat, daha yüksek maliyet',
+      row3Notes: 'Pratik ancak genellikle banka havalesinden daha pahalı.',
+      row4Route: 'SWIFT ile finansman (USD vb.)',
+      row4Fee: 'Tutarın yüzdesi + ara banka/banka ücretleri olabilir',
+      row4Speed: '3–5 iş günü',
+      row4Notes: 'Ara bankalar kendi ücretlerini kesebilir; alıcı tutarını onaylayın.',
+      row5Route: 'CHF — İsviçre büyük transferler',
+      row5Fee: 'Tutarın düşük yüzdesi; CHF rotaları maliyet-etkin',
+      row5Speed: 'Genellikle 1–2 iş günü',
+      row5Notes: 'Büyük CHF transferleri Wise’ın düşük marjli modelinden yararlanır; önce kesin ücreti doğrulayın.',
+    },
+    ctaHeading: 'Göndermeye hazır mısınız?',
+    ctaText: 'Bir Wise hesabı açın ve orta-piyasa kurunda para göndermeye başlayın.',
+    disclosureAboveCta: 'Hatırlatma: bu bir ortaklık referans bağlantısıdır. Üzerinden kayıt olursanız size ekstra maliyet olmadan biz bir komisyon kazanabiliriz. Para göndermeden önce tüm kurları ve ücretleri Wise hesaplayıcıda doğrulayın.',
+    ctaButton: 'Wise Hesabı Aç',
+    footerNote: 'Kurlar ve ücretler zamanla değişir. Bu rehber yalnızca bilgilendirme amaçlıdır. Bir transfer başlatmadan önce Wise’in resmi hesaplayıcısında güncel fiyatlandırmayı onaylayın.',
+  },
+  de: {
+    title: 'Wise Transfer-Anleitung 2026 — Günstige Auslandsüberweisungen',
+    description: 'Wie Wise funktioniert, Preisvergleich 2026 und Geld zum Devisenmittelkurs ins Ausland senden.',
+    heroHeadline: 'Geld zum Devisenmittelkurs ins Ausland senden',
+    heroSub: 'Ein praktischer Leitfaden zu Wise-Gebühren, Finanzierungsarten und grenzüberschreitenden Überweisungen 2026.',
+    disclosureHeading: 'Partner-Offenlegung — Wise',
+    disclosureText: 'Diese Seite enthält einen Affiliate-Empfehlungslink zu Wise. Wenn Sie sich über den unten stehenden Link anmelden, erhalten wir möglicherweise eine Empfehlungsprovision ohne zusätzliche Kosten für Sie. Alle Zahlen dienen nur Informationszwecken; aktuelle Kurse und Gebühren müssen vor der Überweisung in Wise’s Rechner verifiziert werden.',
+    howItWorks: 'So funktioniert Wise',
+    howItWorksText: 'Wise wandelt Ihr Geld zum echten Devisenmittelkurs um ohne Aufschlag. Wise empfängt Gelder in einem Land und zahlt von einem lokalen Konto in einem anderen Land aus, wodurch die Gebühren niedriger bleiben als bei herkömmlichen internationalen Banküberweisungen.',
+    pricingHeading: 'Preisvergleich & Zusammenfassung 2026',
+    pricingNote: 'Wise schlägt dem Wechselkurs keinen Aufschlag auf. Die Gebühr hängt von der Route, dem Betrag und der Finanzierungsart ab. Banküberweisungen sind in der Regel günstigster; Kreditkarte und SWIFT kosten gewöhnlich mehr. Die Zahlen unten sind illustrative Zusammenfassungen — verifizieren Sie aktuelle Kurse in Wise’s Rechner, bevor Sie Geld senden.',
+    table: {
+      headerRoute: 'Route / Szenario',
+      headerFee: 'Typische Gebührenstruktur',
+      headerSpeed: 'Typische Geschwindigkeit',
+      headerNotes: 'Hinweise',
+      row1Route: 'EUR → EUR (SEPA-Banküberweisung)',
+      row1Fee: 'Niedrige Pauschale + kleiner % des Betrags',
+      row1Speed: 'Am selben / nächsten Werktag',
+      row1Notes: 'Günstigste Finanzierungsmethode für Euro-Zone-Überweisungen.',
+      row2Route: 'GBP → EUR / USD → EUR (Banküberweisung)',
+      row2Fee: 'Niedriger % des Betrags; variiert je nach Route',
+      row2Speed: '1–3 Werktage',
+      row2Notes: 'Banküberweisung ist günstiger als Kreditkarten-Finanzierung.',
+      row3Route: 'Kreditkarten-finanzierte Überweisungen (jede Route)',
+      row3Fee: 'Höherer % des Betrags + Kartengebühr',
+      row3Speed: 'Schnellere Zustellung, höhere Kosten',
+      row3Notes: 'Bequem, aber in der Regel teurer als Banküberweisung.',
+      row4Route: 'SWIFT-finanzierte Überweisungen (USD usw.)',
+      row4Fee: '% des Betrags + mögliche Zwischenbank-/Bankgebühren',
+      row4Speed: '3–5 Werktage',
+      row4Notes: 'Zwischenbanken können eigene Gebühren abziehen; Empfängerbetrag bestätigen.',
+      row5Route: 'CHF — Schweiz große Überweisungen',
+      row5Fee: 'Niedriger % des Betrags; CHF-Routen sind kosteneffizient',
+      row5Speed: 'In der Regel 1–2 Werktage',
+      row5Notes: 'Große CHF-Überweisungen profitieren von Wise’s Niedrig-Marge-Modell; Gebühren vorab verifizieren.',
+    },
+    ctaHeading: 'Bereit zum Senden?',
+    ctaText: 'Eröffnen Sie ein Wise-Konto und beginnen Sie, zum Devisenmittelkurs zu senden.',
+    disclosureAboveCta: 'Hinweis: Dies ist ein Affiliate-Empfehlungslink. Wir erhalten möglicherweise eine Provision, wenn Sie sich darüber anmelden, ohne dass Ihnen zusätzliche Kosten entstehen. Verifizieren Sie alle Kurse und Gebühren in Wise’s Rechner, bevor Sie Geld senden.',
+    ctaButton: 'Wise-Konto eröffnen',
+    footerNote: 'Kurse und Gebühren ändern sich im Laufe der Zeit. Dieser Leitfaden dient nur Informationszwecken und stellt keine Finanzberatung dar. Bestätigen Sie stets die aktuelle Preisgestaltung in Wise’s offizielle Rechner, bevor Sie eine Überweisung auslösen.',
+  },
+}[lang];
+---
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <!-- Wise-themed colors (scoped to this page only): #9FE870 accent, #163300 dark, #F2F5F7 surface -->
+
+  <!-- Hero -->
+  <section class="wise-hero mb-12 rounded-lg bg-[#163300] text-[#F2F5F7] p-8 md:p-12 text-center">
+    <h1 class="font-serif text-3xl md:text-5xl font-semibold text-[#F2F5F7] mb-4 tracking-tight">{copy.heroHeadline}</h1>
+    <p class="text-sm md:text-base text-[#9FE870]/90 mb-8 max-w-2xl mx-auto leading-relaxed">{copy.heroSub}</p>
+
+    <!-- Disclosure near top -->
+    <div class="wise-disclosure mb-8 p-4 rounded border border-[#9FE870]/30 bg-[#163300]/40 text-sm text-[#F2F5F7]/90 leading-relaxed">
+      <p><strong>{copy.disclosureHeading}:</strong> {copy.disclosureText}</p>
+    </div>
+
+    <a href={WISE_REFERRAL_URL} target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 rounded bg-[#9FE870] text-[#163300] font-semibold text-sm uppercase tracking-widest hover:bg-[#8ad64b] transition-colors">
+      {copy.ctaButton}
+    </a>
+  </section>
+
+  <!-- How Wise works -->
+  <section class="mb-12 max-w-3xl mx-auto">
+    <h2 class="font-serif text-3xl text-[#163300] mb-6">{copy.howItWorks}</h2>
+    <p class="text-sm leading-relaxed text-[#1e1e1e]/85 mb-6">{copy.howItWorksText}</p>
+
+    <!-- Disclosure above how-it-works CTA area -->
+    <div class="wise-disclosure mb-6 p-4 rounded border border-[#eae4dc] bg-[#F2F5F7] text-sm text-[#163300]/85 leading-relaxed">
+      <p><strong>{copy.disclosureHeading}:</strong> {copy.disclosureText}</p>
+    </div>
+  </section>
+
+  <!-- Pricing & comparison table -->
+  <section class="mb-12 max-w-4xl mx-auto">
+    <h2 class="font-serif text-3xl text-[#163300] mb-6">{copy.pricingHeading}</h2>
+    <p class="text-sm text-[#1e1e1e]/70 mb-8 max-w-2xl leading-relaxed">{copy.pricingNote}</p>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left text-sm border-collapse">
+        <thead>
+          <tr class="bg-[#F2F5F7]">
+            <th class="px-4 py-3 text-[#163300] font-semibold border-b border-[#eae4dc]">{copy.table.headerRoute}</th>
+            <th class="px-4 py-3 text-[#163300] font-semibold border-b border-[#eae4dc]">{copy.table.headerFee}</th>
+            <th class="px-4 py-3 text-[#163300] font-semibold border-b border-[#eae4dc]">{copy.table.headerSpeed}</th>
+            <th class="px-4 py-3 text-[#163300] font-semibold border-b border-[#eae4dc]">{copy.table.headerNotes}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#eae4dc]">
+          <tr class="hover:bg-[#F2F5F7]/50 transition-colors">
+            <td class="px-4 py-3 text-[#1e1e1e]/90">{copy.table.row1Route}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row1Fee}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row1Speed}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row1Notes}</td>
+          </tr>
+          <tr class="hover:bg-[#F2F5F7]/50 transition-colors">
+            <td class="px-4 py-3 text-[#1e1e1e]/90">{copy.table.row2Route}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row2Fee}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row2Speed}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row2Notes}</td>
+          </tr>
+          <tr class="hover:bg-[#F2F5F7]/50 transition-colors">
+            <td class="px-4 py-3 text-[#1e1e1e]/90">{copy.table.row3Route}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row3Fee}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row3Speed}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row3Notes}</td>
+          </tr>
+          <tr class="hover:bg-[#F2F5F7]/50 transition-colors">
+            <td class="px-4 py-3 text-[#1e1e1e]/90">{copy.table.row4Route}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row4Fee}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row4Speed}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row4Notes}</td>
+          </tr>
+          <tr class="hover:bg-[#F2F5F7]/50 transition-colors">
+            <td class="px-4 py-3 text-[#1e1e1e]/90">{copy.table.row5Route}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row5Fee}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row5Speed}</td>
+            <td class="px-4 py-3 text-[#1e1e1e]/80">{copy.table.row5Notes}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="wise-cta mb-12 rounded-lg bg-[#163300] text-[#F2F5F7] p-8 md:p-12 text-center">
+    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-[#F2F5F7] mb-4">{copy.ctaHeading}</h2>
+    <p class="text-sm md:text-base text-[#9FE870]/90 mb-8 max-w-2xl mx-auto leading-relaxed">{copy.ctaText}</p>
+
+    <!-- Disclosure above CTA -->
+    <div class="wise-disclosure mb-8 p-4 rounded border border-[#9FE870]/30 bg-[#163300]/40 text-sm text-[#F2F5F7]/90 leading-relaxed max-w-2xl mx-auto">
+      <p><strong>{copy.disclosureHeading}:</strong> {copy.disclosureAboveCta}</p>
+    </div>
+
+    <a href={WISE_REFERRAL_URL} target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 rounded bg-[#9FE870] text-[#163300] font-semibold text-sm uppercase tracking-widest hover:bg-[#8ad64b] transition-colors">
+      {copy.ctaButton}
+    </a>
+  </section>
+
+  <!-- Footer note -->
+  <section class="max-w-2xl mx-auto text-center mb-12">
+    <p class="text-xs text-[#1e1e1e]/50">{copy.footerNote}</p>
+  </section>
+</BaseLayout>
+---
