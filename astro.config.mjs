@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://dailystyleguide.com', // İleride kendi alan adını alınca burayı güncelleyebilirsin
+  site: 'https://daily-style-guide.hakanbagdat.workers.dev', // İleride kendi alan adını alınca burayı güncelleyebilirsin
   integrations: [tailwind(), sitemap()],
   i18n: {
     defaultLocale: 'en',
