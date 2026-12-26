@@ -1,6 +1,6 @@
 {
   // Cloudflare ayarı. Site düz dosyadır; başka platforma geçerken bu dosya ve cloudflare/ klasörü silinir.
-  "name": "daily-style-guide",
+  "name": "daily-style",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
