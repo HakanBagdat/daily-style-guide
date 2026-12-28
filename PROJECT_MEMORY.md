@@ -48,3 +48,4 @@
   - Build passes (`npm run build`, 11 pages)
 - Added region-dependent referral sign-up benefit note to Wise guide hero + bottom CTA (EN/TR/DE); no cash-bonus claims, no fixed amounts; tells users to check live offer on Wise's sign-up screen; build passes (11 pages)
 - Homepage Wise card cover image and Wise guide hero image changed to /images/wise-guide.jpg; build passes (11 pages)
+- 2026-12-28: travel posts added (tr/venedikte-istanbul-esintileri, en/murano-glass-island), photos in public/images/venedik; article table/list/link/image styles in BaseLayout.
