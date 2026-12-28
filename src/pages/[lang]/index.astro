@@ -83,7 +83,7 @@ const posts = (await getCollection('blog', (p) => p.data.lang === lang)).sort(
         data-category={post.data.category}
         class="post-card group cursor-pointer transition-all duration-500"
       >
-        <a href={`/${lang}/blog/${post.slug.split('/').pop()}`} class="block">
+        <a href={`/${lang}/blog/${post.id.split('/').pop()}`} class="block">
           <div class="aspect-[2/3] overflow-hidden rounded-sm bg-[#eae4dc] mb-4">
             <img
               src={post.data.coverImage}

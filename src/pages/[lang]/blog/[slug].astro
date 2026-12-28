@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -7,14 +7,14 @@ export async function getStaticPaths() {
   return posts.map((post) => ({
     params: {
       lang: post.data.lang,
-      slug: post.slug.split('/').pop(),
+      slug: post.id.split('/').pop(),
     },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const { lang } = Astro.params as { lang: 'tr' | 'en' | 'de' };
 
 const ui = {
